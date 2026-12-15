@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCare Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <section class="login-section" id="loginPage">
+        <div class="login-box">
+            <div class="login-logo">✚</div>
+            <h1>SmartCare</h1>
+            <p>Hospital Management System</p>
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <button type="button" id="togglePassword" class="toggle-button">Show</button>
+                </div>
+                <button type="submit" class="login-button">Sign In</button>
+                <p id="loginMessage" role="alert"></p>
+            </form>
+            <p class="note">AI-Based Hospital Appointment Scheduling</p>
+            <p class="demo">Demo: admin@smartcare.com / 123456</p>
+        </div>
+    </section>
+
+    <section class="dashboard-section hidden" id="dashboardPage">
+        <aside class="sidebar">
+            <h2>✚ SmartCare</h2>
+            <nav>
+                <a href="#" class="nav-link active" data-page="dashboardView">Dashboard</a>
+                <a href="#" class="nav-link" data-page="patients">Patients</a>
+                <a href="#" class="nav-link" data-page="doctors">Doctors</a>
+                <a href="#" class="nav-link" data-page="appointments">Appointments</a>
+                <a href="#" class="nav-link" data-page="rooms">Rooms</a>
+                <a href="#" class="nav-link" data-page="scheduler">AI Scheduler</a>
+            </nav>
+            <button id="logoutButton" class="logout-button">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <section class="page-view" id="dashboardView">
+                <header class="page-header">
+                    <div><h1>Dashboard</h1><p>Welcome to SmartCare Hospital Management System</p></div>
+                    <div class="admin-profile">Admin</div>
+                </header>
+                <div class="stats">
+                    <button class="stat-card clickable-card" data-page="patients"><h3>Total Patients</h3><strong id="totalPatients">0</strong></button>
+                    <button class="stat-card clickable-card" data-page="doctors"><h3>Total Doctors</h3><strong id="totalDoctors">0</strong></button>
+                    <button class="stat-card clickable-card" data-page="appointments"><h3>Total Appointments</h3><strong id="totalAppointments">0</strong></button>
+                    <button class="stat-card clickable-card" data-page="rooms"><h3>Available Rooms Today</h3><strong id="availableRooms">0</strong></button>
+                </div>
+                <section class="content-box">
+                    <h2>Recent Appointments</h2>
+                    <div class="table-container"><table>
+                        <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Room</th><th>Status</th></tr></thead>
+                        <tbody id="recentAppointments"></tbody>
+                    </table></div>
+                </section>
+                <footer>SmartCare Hospital Management System © 2026</footer>
+            </section>
+
+            <section class="content-box page-view hidden" id="patients">
+                <div class="section-heading">
+                    <div><h2>Patients Management</h2><p>View and manage hospital patient records</p></div>
+                    <button class="primary-button" id="showPatientForm" type="button">+ Add Patient</button>
+                </div>
+                <form id="patientForm" class="data-form hidden">
+                    <input type="hidden" id="patientId">
+                    <label>Full Name<input type="text" id="patientName" placeholder="Patient name" required maxlength="80"></label>
+                    <label>Age<input type="number" id="patientAge" min="1" max="120" required></label>
+                    <label>Gender<select id="patientGender" required><option value="">Select Gender</option><option>Male</option><option>Female</option></select></label>
+                    <label>Phone<input type="tel" id="patientPhone" placeholder="Phone number" required maxlength="20"></label>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button" id="savePatientButton">Save Patient</button>
+                        <button type="button" class="secondary-button" id="cancelPatientButton">Cancel</button>
+                    </div>
+                </form>
+                <label class="search-label">Search patients<input type="search" id="patientSearch" placeholder="Search by name or phone..."></label>
+                <div class="table-container"><table>
+                    <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Actions</th></tr></thead>
+                    <tbody id="patientsTable"></tbody>
+                </table></div>
+            </section>
+
+            <section class="content-box page-view hidden" id="doctors">
+                <div class="section-heading"><div><h2>Doctors Management</h2><p>Doctors and their working hours</p></div></div>
+                <div class="doctor-grid" id="doctorsGrid"></div>
+            </section>
+
+            <section class="content-box page-view hidden" id="appointments">
+                <div class="section-heading">
+                    <div><h2>Appointments Management</h2><p>Book and manage patient appointments</p></div>
+                    <button class="primary-button" id="showAppointmentForm" type="button">+ New Appointment</button>
+                </div>
+                <form id="appointmentForm" class="data-form hidden">
+                    <input type="hidden" id="appointmentId">
+                    <label>Patient<select id="appointmentPatient" required><option value="">Select Patient</option></select></label>
+                    <label>Doctor<select id="appointmentDoctor" required><option value="">Select Doctor</option></select></label>
+                    <label>Date<input type="date" id="appointmentDate" required></label>
+                    <label>Preferred Time<input type="time" id="appointmentTime" min="09:00" max="16:30" step="1800" required></label>
+                    <label>Duration<select id="appointmentDuration"><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button" id="saveAppointmentButton">Save Appointment</button>
+                        <button type="button" class="secondary-button" id="cancelAppointmentButton">Cancel</button>
+                    </div>
+                </form>
+                <div class="table-container"><table>
+                    <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Requested</th><th>Scheduled</th><th>Duration</th><th>Room</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="appointmentsTable"></tbody>
+                </table></div>
+            </section>
+
+            <section class="content-box page-view hidden" id="rooms">
+                <div class="section-heading"><div><h2>Rooms Management</h2><p>Availability is calculated from confirmed appointments today</p></div></div>
+                <div class="room-grid" id="roomsGrid"></div>
+            </section>
+
+            <section class="content-box page-view hidden" id="scheduler">
+                <div class="scheduler-box">
+                    <span class="eyebrow">ARTIFICIAL INTELLIGENCE · CSP</span>
+                    <h2>AI Appointment Scheduler</h2>
+                    <p>The CSP engine uses Backtracking, MRV, Degree Heuristic and Forward Checking to find a conflict-free schedule.</p>
+                    <button class="primary-button" id="runScheduler" type="button">Run AI Scheduler</button>
+                    <p id="schedulerMessage" class="scheduler-message" aria-live="polite"></p>
+                </div>
+                <section class="scheduler-details">
+                    <h3>Scheduling constraints</h3>
+                    <ul>
+                        <li>A doctor cannot have overlapping appointments.</li>
+                        <li>A room cannot be assigned to two appointments at the same time.</li>
+                        <li>Appointments must fit within doctors' working hours (09:00–17:00).</li>
+                        <li>Appointment duration must be respected.</li>
+                    </ul>
+                    <h3>AI techniques used</h3>
+                    <div class="tech-grid">
+                        <article><b>MRV</b><p>Selects the appointment with the fewest valid options.</p></article>
+                        <article><b>Degree</b><p>Breaks ties by selecting the most constrained appointment.</p></article>
+                        <article><b>Forward Checking</b><p>Removes conflicting options after every assignment.</p></article>
+                        <article><b>Backtracking</b><p>Returns to an earlier choice when a path fails.</p></article>
+                    </div>
+                </section>
+                <section class="content-box inner-box">
+                    <h2>Confirmed Schedule</h2>
+                    <div class="table-container"><table>
+                        <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Duration</th><th>Room</th><th>Status</th></tr></thead>
+                        <tbody id="dailySchedule"></tbody>
+                    </table></div>
+                </section>
+            </section>
+        </main>
+    </section>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

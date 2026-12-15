@@ -1,0 +1,21 @@
+flowchart TD
+    A[Receive pending appointment requests] --> B[Build each appointment domain]
+    B --> C[Select variable using MRV]
+    C --> D{Tie in MRV?}
+    D -- Yes --> E[Use Degree Heuristic]
+    D -- No --> F[Try a time and room]
+    E --> F
+    F --> G{No doctor or room conflict?}
+    G -- No --> H[Try next domain value]
+    H --> I{More values?}
+    I -- Yes --> F
+    I -- No --> J[Backtrack]
+    J --> K{Earlier choice available?}
+    K -- Yes --> C
+    K -- No --> L[Report no complete solution]
+    G -- Yes --> M[Forward Checking]
+    M --> N{Any remaining domain empty?}
+    N -- Yes --> J
+    N -- No --> O{All appointments assigned?}
+    O -- No --> C
+    O -- Yes --> P[Save confirmed schedule]

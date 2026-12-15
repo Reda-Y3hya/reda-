@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+<rect width="1000" height="360" fill="#f4f8fc"/>
+<g font-family="Arial" text-anchor="middle">
+<rect x="40" y="105" width="190" height="130" rx="16" fill="#e4f3fb" stroke="#1769aa" stroke-width="2"/>
+<text x="135" y="155" font-size="22" font-weight="bold" fill="#12345b">Frontend</text><text x="135" y="185" font-size="15" fill="#40536a">HTML / CSS / JS</text>
+<path d="M230 170 H310" stroke="#13a89e" stroke-width="4"/><path d="M300 160 L312 170 L300 180" fill="none" stroke="#13a89e" stroke-width="4"/>
+<rect x="315" y="105" width="190" height="130" rx="16" fill="#e5f7f3" stroke="#13a89e" stroke-width="2"/>
+<text x="410" y="155" font-size="22" font-weight="bold" fill="#12345b">Flask API</text><text x="410" y="185" font-size="15" fill="#40536a">Backend / CRUD</text>
+<path d="M505 170 H585" stroke="#13a89e" stroke-width="4"/><path d="M575 160 L587 170 L575 180" fill="none" stroke="#13a89e" stroke-width="4"/>
+<rect x="590" y="45" width="180" height="105" rx="16" fill="#fff4df" stroke="#d69a2d" stroke-width="2"/>
+<text x="680" y="90" font-size="20" font-weight="bold" fill="#12345b">CSP Engine</text><text x="680" y="118" font-size="14" fill="#40536a">Backtracking + Heuristics</text>
+<rect x="590" y="190" width="180" height="105" rx="16" fill="#eee9fb" stroke="#8065bd" stroke-width="2"/>
+<text x="680" y="235" font-size="20" font-weight="bold" fill="#12345b">SQLite</text><text x="680" y="263" font-size="14" fill="#40536a">Patients / Doctors / Rooms</text>
+<path d="M505 140 L585 100" stroke="#13a89e" stroke-width="3"/><path d="M575 99 L588 98 L582 111" fill="none" stroke="#13a89e" stroke-width="3"/>
+<path d="M505 200 L585 240" stroke="#13a89e" stroke-width="3"/><path d="M575 228 L588 242 L575 251" fill="none" stroke="#13a89e" stroke-width="3"/>
+<text x="500" y="330" font-size="14" fill="#718096">SmartCare Hospital Management System — System Architecture</text>
+</g></svg>
